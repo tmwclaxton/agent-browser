@@ -13,7 +13,7 @@ import {
   type Locator,
   type CDPSession,
   type Video,
-} from 'playwright-core';
+} from 'patchright-core';
 import path from 'node:path';
 import os from 'node:os';
 import { existsSync, mkdirSync, rmSync, readFileSync, statSync } from 'node:fs';
@@ -620,6 +620,8 @@ export class BrowserManager {
    */
   startConsoleTracking(): void {
     const page = this.getPage();
+    // patchright disables Console.enable CDP domain to avoid bot detection;
+    // these events will be silent when using patchright with Chromium.
     page.on('console', (msg) => {
       this.consoleMessages.push({
         type: msg.type(),
@@ -1721,6 +1723,8 @@ export class BrowserManager {
       page.emulateMedia({ colorScheme: this.colorScheme }).catch(() => {});
     }
 
+    // patchright disables Console.enable CDP domain to avoid bot detection;
+    // these events will be silent when using patchright with Chromium.
     page.on('console', (msg) => {
       this.consoleMessages.push({
         type: msg.type(),
