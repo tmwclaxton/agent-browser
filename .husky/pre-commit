@@ -1,3 +1,4 @@
+export PATH="$HOME/.local/bin:$PATH"
 pnpm lint-staged
 node scripts/sync-version.js
 git add cli/Cargo.toml cli/Cargo.lock
